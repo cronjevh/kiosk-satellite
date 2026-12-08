@@ -18,6 +18,7 @@ import io.flutter.embedding.engine.FlutterEngineCache
 import io.flutter.plugin.common.MethodChannel
 import io.flutter.plugin.platform.PlatformPlugin
 import java.lang.ref.WeakReference
+import me.jxl.kiosk_satellite.house.HouseBootstrap
 
 /**
  * Attaches to the process-wide engine from [KioskApplication] instead of
@@ -306,6 +307,7 @@ class MainActivity : FlutterActivity() {
         barcodeScanner = BarcodeScanner(this, messenger, flutterEngine.renderer)
         screenCapture = ScreenCapture(this, messenger)
         kioskLock = KioskLock(this, messenger)
+        HouseBootstrap.remote()?.attachActivity(this)
         webViewFreeze = WebViewFreeze(this, messenger)
         // Home Assistant's HLS playlists get a deadline (see the class).
         // Installed when the first WebView is about to be made, not here:
@@ -386,6 +388,7 @@ class MainActivity : FlutterActivity() {
         deviceCamera = null
         screenCapture?.dispose()
         screenCapture = null
+        HouseBootstrap.remote()?.detachActivity(this)
         kioskLock?.dispose()
         kioskLock = null
         webViewFreeze?.dispose()
@@ -406,6 +409,7 @@ class MainActivity : FlutterActivity() {
         // Plugins observe the press whatever KS then does with it, so a
         // swallowed volume key still reaches them.
         me.jxl.kiosk_satellite.plugins.PluginBridge.onKey(event)
+        if (HouseBootstrap.remote()?.onKey(event) == true) return true
         if (kioskLock?.onKey(event) == true) return true
         // Dpad, arrow and select keys are routed by hand, whichever native
         // view holds focus (issue #377): left unrouted they sink into
