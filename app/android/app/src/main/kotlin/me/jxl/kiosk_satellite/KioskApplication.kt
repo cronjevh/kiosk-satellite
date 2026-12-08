@@ -10,6 +10,8 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.embedding.engine.FlutterEngineCache
 import io.flutter.embedding.engine.dart.DartExecutor
 import io.flutter.plugins.GeneratedPluginRegistrant
+import me.jxl.kiosk_satellite.house.HouseBootstrap
+import me.jxl.kiosk_satellite.house.HouseMediaActions
 
 /**
  * Owns one long-lived [FlutterEngine] for the whole process, rather than
@@ -202,6 +204,8 @@ class KioskApplication : Application(), CameraXConfig.Provider {
         mediaSessions = MediaSessionBridge(applicationContext, messenger)
         airPlay = AirPlayBridge(applicationContext, messenger)
         voiceIntents = VoiceIntentBridge(applicationContext, messenger)
+        HouseBootstrap.start(applicationContext)
+        HouseMediaActions(applicationContext, messenger)
         EventBroadcastBridge(applicationContext, messenger)
         HardwareKeys.attach(applicationContext, messenger)
         LedBridge(applicationContext, messenger)
