@@ -1,0 +1,55 @@
+{
+  "ha_base_url": "http://192.168.0.117:8123",
+  "ha_token_env": "HOMEASSISTANT_TOKEN",
+  "ha_token_file": "/home/cronjev/.hermes/.env",
+  "entities": {
+    "tv_power": "binary_sensor.hisense_tv_power",
+    "tv_muted": "binary_sensor.hisense_tv_muted",
+    "silence_switch": "input_boolean.vaca_tv_silence_on_turn",
+    "voice_start": "input_button.vaca_voice_start"
+  },
+  "webhooks": {
+    "volume": "<set-locally>",
+    "key": "<set-locally>",
+    "turn": "<set-locally>",
+    "audio": "<set-locally>"
+  },
+  "remote": {
+    "vendor_id": "0x1d5a",
+    "product_id": "0xc580",
+    "name": "TV BLE Remote",
+    "voice_keycode": "KEYCODE_SEARCH"
+  },
+  "view_assist": {
+    "dashboard_root": "/view-assist",
+    "ring": [
+      {
+        "path": "clock",
+        "title": "Clock"
+      },
+      {
+        "path": "music",
+        "title": "Music"
+      },
+      {
+        "path": "camera?camera=camera.144_bhz_co_za&timeout=60",
+        "title": "Camera"
+      }
+    ]
+  },
+  "assist": {
+    "pipeline_hint": "Hermes Assist on port 8643",
+    "realtime": false,
+    "wake_off": true,
+    "wake_sensitivity": "slightly",
+    "wake_fine_tune": -10
+  },
+  "silence": {
+    "usable_margin_db": 10,
+    "timeout_ms": 10000
+  },
+  "ground_control": {
+    "key_id": "ks-private",
+    "private_key_path": "/home/cronjev/kiosk-satellite/keys/ks-private-ed25519"
+  }
+}
