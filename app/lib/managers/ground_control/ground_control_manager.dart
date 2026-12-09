@@ -305,6 +305,7 @@ class GroundControlManager extends Manager {
     defs.voiceMatchSpeakerSensor.key,
     defs.voiceMatchShowSpeaker.key,
     defs.voiceMatchAllowEnroll.key,
+    defs.voiceMatchOnManual.key,
     defs.visionMatchEnabled.key,
     defs.visionMatchFaceDetection.key,
     defs.visionMatchFaceRecognition.key,
@@ -343,6 +344,7 @@ class GroundControlManager extends Manager {
       // Its Kiosks page shows it as on for a kiosk that doesn't say, and
       // each session says no (VoiceMatchTurn), so the kiosk says no here.
       'wake_word_verifier': false,
+      'on_manual': s.get(defs.voiceMatchOnManual),
       'wake_word_aligner': s.get(defs.voiceMatchWakeWordAligner),
       'speaker_sensor': s.get(defs.voiceMatchSpeakerSensor),
       'show_speaker': s.get(defs.voiceMatchShowSpeaker),
