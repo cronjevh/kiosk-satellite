@@ -24,7 +24,7 @@ Voice Match works with Voice Satellite's native runtime and Home Assistant Assis
 
 With **Enable Trimming** on, everything the microphone hears goes to Ground Control, and Home Assistant or the realtime assistant hears only the person who said the wake word:
 
-- **The user is whoever said the wake word.** The kiosk sends the wake word to Ground Control, so a TV talking right after it is never taken for the user. An enrolled person is recognized from it. Without a wake word, such as a conversation started from the screen, the user is whoever of the enrolled people talks.
+- **The user is whoever said the wake word.** The kiosk sends the wake word to Ground Control, so a TV talking right after it is never taken for the user. An enrolled person is recognized from it. Without a wake word, such as a conversation started from the screen, the user is whoever of the enrolled people talks — when **Voice Match on push-to-talk** is on (the default). With it off, push-to-talk starts skip Voice Match and Home Assistant hears the microphone as usual.
 - **Other voices are cut out.** With a TV going before, between and after the user's words, the assistant hears only the user's words, as if the room was quiet.
 - **The command ends when the user stops.** The kiosk ends it once the user has been quiet for 0.7 seconds, whatever the TV does, instead of waiting for Home Assistant's or the provider's own silence detection, which a TV keeps open.
 - **Who is talking** is known about a second into the command, while the person is still talking.
@@ -65,6 +65,7 @@ If Ground Control goes away mid-conversation, the provider's own speech detectio
 | Speaker sensor | on | Adds a Speaker sensor to this kiosk in Home Assistant. |
 | Show who is talking | on | Puts the speaker's name before the command on the voice overlay, in their color. On a device with a light ring, the listening arc takes the color. |
 | Allow enrollment here | on | Lets the Ground Control app record a person's voice with this kiosk's microphone. |
+| Voice Match on push-to-talk | on | Also run Voice Match for turns started without a wake word (`ks://voice`, vs_wake, remote buttons). Off, those intentional starts skip Voice Match and Isolation; wake-word turns keep Voice Match. |
 | **Trimming** | | |
 | Enable Trimming | on | Other voices are cut out between the words of the person who said the wake word, and the command ends when they stop. Off, Voice Match only says who is talking. |
 | **Wake Word Aligner** | | |

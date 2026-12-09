@@ -2,6 +2,11 @@
 
 All notable changes to Kiosk Satellite are documented here. Full release notes for each version are available on the [releases page](https://github.com/jxlarrea/kiosk-satellite/releases).
 
+## Unreleased
+
+### Added
+- **Voice Match on push-to-talk.** Under **Settings > Ground Control > Voice Match**, **Voice Match on push-to-talk** (on by default) also runs Voice Match for turns started without a wake word — dashboard `ks://voice`, `vs_wake`, and remote buttons. Turn it off to skip Voice Match and Isolation on those intentional starts only; wake-word turns keep Voice Match. See [Voice Match](docs/voice-match.md).
+
 ## v2026.12.12 - 2026-12-10
 
 ### Added

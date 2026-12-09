@@ -37,6 +37,7 @@ import 'realtime/realtime_session.dart';
 import 'realtime/realtime_tools.dart';
 import 'remote_speaker.dart';
 import 'voice_match_client.dart';
+import 'voice_match_policy.dart';
 import 'voice_match_enroll.dart';
 import 'voice_notice.dart';
 import 'voice_session.dart';
@@ -4838,6 +4839,21 @@ class _VoiceMatch implements VoiceMatchPort {
     if (url == null || !s.get(defs.voiceMatchEnabled)) return null;
     final name = s.get(defs.deviceName).trim();
     final clip = followup ? null : _voice._wakeWord.wakeClip();
+    // Push-to-talk / manual starts have no wake clip. Optional override skips
+    // Voice Match (and Isolation) for those only; wake-word turns unchanged.
+    if (!voiceMatchApplies(
+      enabled: true,
+      onManual: s.get(defs.voiceMatchOnManual),
+      followup: followup,
+      asked: asked,
+      hasWakeClip: clip != null,
+    )) {
+      _voice.log.info(
+        _voice.name,
+        'voice match: skipped (manual start; on_manual off)',
+      );
+      return null;
+    }
     if (!followup) {
       _anchor = clip;
       _speaker = null;

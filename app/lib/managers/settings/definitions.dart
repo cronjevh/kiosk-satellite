@@ -9255,6 +9255,26 @@ const voiceMatchAllowEnroll = SettingDef<bool>(
   dependsOn: 'voice_match.enabled',
 );
 
+/// Push-to-talk / manual starts (`ks://voice`, vs_wake, remote buttons) have
+/// no wake-word clip. When this is on (default), Voice Match still runs for
+/// them and follows whoever of the enrolled people talks. When off, those
+/// intentional starts skip Voice Match (and Isolation); wake-word turns are
+/// unchanged.
+const voiceMatchOnManual = SettingDef<bool>(
+  key: 'voice_match.on_manual',
+  type: SettingType.boolean,
+  defaultValue: true,
+  title: 'Voice Match on push-to-talk',
+  description:
+      'Also run Voice Match for turns started without a wake word, such as '
+      'a dashboard or remote push-to-talk button. Off, those starts skip '
+      'Voice Match and Isolation; wake-word turns keep Voice Match.',
+  category: 'Ground Control',
+  subpage: 'Voice Match',
+  section: 'Recognition',
+  dependsOn: 'voice_match.enabled',
+);
+
 /// Trimming: in follow mode Ground Control sends back only the user's
 /// speech. The key predates the name.
 const voiceMatchEndOnOtherVoice = SettingDef<bool>(
@@ -16847,6 +16867,7 @@ const List<SettingDef<Object>> allSettings = [
   voiceMatchSpeakerSensor,
   voiceMatchShowSpeaker,
   voiceMatchAllowEnroll,
+  voiceMatchOnManual,
   voiceMatchEndOnOtherVoice,
   voiceMatchWakeWordAligner,
   voiceMatchIsolation,

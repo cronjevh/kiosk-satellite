@@ -787,6 +787,7 @@ class AnalyticsManager extends Manager {
         groundControl['voice_match_policy'] = !chosen
             ? 'anyone'
             : (picked ? 'people' : 'enrolled');
+        groundControl['voice_match_on_manual'] = s.get(defs.voiceMatchOnManual);
       }
       // Vision Match: the switch, each feature it runs on Ground Control
       // and, with Face Recognition on, the settings that act on faces. A
