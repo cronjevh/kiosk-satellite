@@ -818,6 +818,7 @@ class AnalyticsManager extends Manager {
         final policy = s.get(defs.voiceMatchPolicy);
         groundControl['voice_match_policy'] =
             (policy == 'allowed' || policy == 'people') ? 'allowed' : 'anyone';
+        groundControl['voice_match_on_manual'] = s.get(defs.voiceMatchOnManual);
       }
       // Vision Match: the switch, each feature it runs on Ground Control
       // and, with Face Recognition on, the settings that act on faces. A

@@ -217,6 +217,11 @@ All notable changes to Kiosk Satellite are documented here. Full release notes f
 - **Reorderable list rows in the remote admin ignoring clicks after slight pointer movement.** Clicking a user row under **Settings > Users & Roles** or a list row under **Settings > To-do** in the remote admin marked any `pointermove` event with zero movement threshold as a drag, dropping the click whenever the pointer shifted by even 1 pixel between `pointerdown` and `pointerup`. Clickable reorderable rows now allow up to 6 pixels of pointer movement before treating a press as a drag, capture the pointer only once a drag begins and defer background list redraws while a press is active.
 - **Clipped groups in plugin card vector drawings leaving scrolled-out hit targets active.** A `group` with `clip` in a `vector` block clipped painting on the canvas without clipping child `hit` operations, so rows translated outside the clip region could intercept taps over headers, footers or other controls. Child `hit` targets now honor every enclosing `group` clip.
 
+## Unreleased
+
+### Added
+- **Voice Match on push-to-talk.** Under **Settings > Ground Control > Voice Match**, **Voice Match on push-to-talk** (on by default) also runs Voice Match for turns started without a wake word — dashboard `ks://voice`, `vs_wake`, and remote buttons. Turn it off to skip Voice Match and Isolation on those intentional starts only; wake-word turns keep Voice Match. See [Voice Match](docs/voice-match.md).
+
 ## v2026.12.27 - 2026-12-19
 
 ### Added
